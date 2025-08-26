@@ -1,0 +1,23 @@
+[package]
+cairo-version = "=2.10.1"
+name = "dojo_starter"
+version = "2.0.0"
+edition = "2024_07"
+
+[cairo]
+sierra-replace-ids = true
+
+[scripts]
+migrate = "sozo build && sozo migrate"                      # scarb run migrate
+start = "sozo execute dojo_starter-actions start_quiz -d 60 --wait" # scarb run start (default 60s)
+finish = "sozo execute dojo_starter-actions submit_score -c 20 --wait" # scarb run finish
+
+[dependencies]
+dojo = { git = "https://github.com/dojoengine/dojo", tag = "v1.6.0" }
+
+[[target.starknet-contract]]
+build-external-contracts = ["dojo::world::world_contract::world"]
+
+[dev-dependencies]
+cairo_test = "=2.10.1"
+dojo_cairo_test = { git = "https://github.com/dojoengine/dojo", tag = "v1.6.0" }
